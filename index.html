@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpretador Fechado MCP: Servidor MCP de execução fechado por padrão: só loopback, token por usuário, sandbox sem rede nem arquivos do operador e tetos provados em teste.</title>
+<meta name="description" content="Servidor MCP de execução fechado por padrão: só loopback, token por usuário, sandbox sem rede nem arquivos do operador e tetos provados em teste.">
+<meta name="theme-color" content="#34d399">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Interpretador Fechado MCP">
+<meta property="og:description" content="Servidor MCP de execução fechado por padrão: só loopback, token por usuário, sandbox sem rede nem arquivos do operador e tetos provados em teste.">
+<meta property="og:url" content="https://manoelvictord.github.io/interpretador-fechado-mcp/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://manoelvictord.github.io/interpretador-fechado-mcp/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Interpretador Fechado MCP","url":"https://manoelvictord.github.io/interpretador-fechado-mcp/","description":"Servidor MCP de execução fechado por padrão: só loopback, token por usuário, sandbox sem rede nem arquivos do operador e tetos provados em teste.","inLanguage":"pt-BR","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body class="layout-terminal">
+<a class="pular" href="#ferramenta">Pular para a ferramenta</a>
+<header class="topo">
+<p class="selo">MCP · IA Aplicada · Cybersecurity · 100% local</p>
+<h1>Interpretador Fechado MCP</h1>
+<p class="sub">Interpretador sem autenticação e aberto na rede executa código de quem alcançar a porta. Fechado por padrão, provado em teste.</p>
+<p class="caso"><strong>Caso que motiva a ferramenta:</strong> O mcp-python-interpreter teve a CVE-2026-155815, nota 9,8, publicada em 21/12/2026, por ausência de autenticação com exposição de execução de código (catálogo de CVEs MCP atualizado em 22/12/2026). Confira a fonte original antes de agir.</p>
+</header>
+<main id="ferramenta" class="coluna">
+<section class="bloco" aria-labelledby="titulo-entrada">
+<h2 id="titulo-entrada">Confira antes de decidir</h2>
+<p class="ajuda">Tudo roda nesta página, sem conta, sem envio e sem senha. A política de segurança da página bloqueia qualquer conexão de rede.</p>
+<div class="exemplos" role="group" aria-label="Exemplos prontos">
+<button type="button" data-exemplo="risco">Exemplo de risco</button>
+<button type="button" data-exemplo="seguro">Exemplo seguro</button>
+</div>
+<form id="formulario" novalidate>
+<div class="grade-campos">
+<div class="campo"><label for="bind">Endereço de escuta</label><select id="bind"><option value="127.0.0.1 loopback">127.0.0.1 loopback</option><option value="0.0.0.0 rede inteira">0.0.0.0 rede inteira</option><option value="endereco da rede local">endereco da rede local</option></select></div>
+<div class="campo"><label for="autenticacao">Autenticação exigida</label><select id="autenticacao"><option value="token por usuario">token por usuario</option><option value="oauth">oauth</option><option value="nenhuma">nenhuma</option></select></div>
+<div class="campo"><label for="sandbox">Sandbox de execução</label><select id="sandbox"><option value="processo isolado sem rede">processo isolado sem rede</option><option value="mesmo processo">mesmo processo</option><option value="container com rede">container com rede</option></select></div>
+<div class="campo"><label for="arquivos">Acesso a arquivos do operador</label><select id="arquivos"><option value="nenhum">nenhum</option><option value="somente leitura da pasta do projeto">somente leitura da pasta do projeto</option><option value="leitura e escrita livres">leitura e escrita livres</option></select></div>
+<div class="campo"><label for="timeoutSeg">Teto de tempo por execução em segundos</label><input id="timeoutSeg" type="number" inputmode="decimal" step="any" value="5"></div>
+<div class="campo"><label for="memoriaMb">Teto de memória em megabytes</label><input id="memoriaMb" type="number" inputmode="decimal" step="any" value="128"></div>
+<div class="campo"><label for="limiteTaxa">Limite de execuções por minuto</label><input id="limiteTaxa" type="number" inputmode="decimal" step="any" value="30"></div>
+</div>
+<div class="acoes"><button type="submit" id="analisar" class="primario">Analisar agora</button><button type="button" id="limpar">Limpar resultado</button></div>
+</form>
+<p id="estado" class="estado" role="status" aria-live="polite">Estado: aguardando análise. Nenhum dado foi enviado a lugar algum.</p>
+</section>
+<section class="bloco" aria-labelledby="titulo-extra"><h2 id="titulo-extra">Servidor MCP fechado</h2><div id="extra-conteudo" class="grade-cartoes"></div></section>
+<section class="bloco" aria-labelledby="titulo-resultado" id="resultado">
+<h2 id="titulo-resultado">Veredito, achados e roteiro</h2>
+<div id="vazio" class="vazio"><p><strong>Nenhuma análise ainda.</strong></p><p>Use um exemplo pronto ou preencha os campos. O resultado mostra nota, itens conferidos, achados por severidade e roteiro na ordem de execução.</p></div>
+<div id="painel" hidden>
+<div class="nota-linha"><div class="nota" aria-label="Nota da análise"><span id="nota-numero">-</span><small>/100</small></div>
+<div><p id="classificacao" class="classificacao"></p><p id="resumo" class="resumo"></p><div class="barra" aria-hidden="true"><span id="barra-preenchida"></span></div></div></div>
+<h3>Itens conferidos</h3><ul id="inventario" class="manifesto"></ul>
+<h3>Achados</h3><ul id="achados" class="achados"></ul>
+<h3>Roteiro</h3><p class="ajuda">Marque cada passo ao concluir. O progresso fica só nesta página.</p>
+<ol id="roteiro" class="roteiro"></ol><p id="progresso" class="progresso" role="status"></p>
+<div class="acoes"><button type="button" id="baixar" class="primario">Baixar relatório em Markdown</button><button type="button" id="copiar">Copiar relatório</button></div>
+</div>
+</section>
+<footer class="rodape">
+<p><strong>Limite honesto:</strong> regra local classifica sinais dos dados informados e do recorte da fonte declarada. Não substitui orientação profissional, fiscalização ou conferência na fonte original. O que a fonte não publica aparece como não publicado, nunca como zero inventado.</p>
+<p>Interpretador Fechado MCP · projeto de portfólio de Manoel Victor Duarte · <a href="https://github.com/ManoelVictorD/interpretador-fechado-mcp">código no GitHub</a></p>
+</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

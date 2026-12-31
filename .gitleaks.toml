@@ -1,0 +1,4 @@
+title = "interpretador-fechado-mcp"
+
+[extend]
+useDefault = true

@@ -1,0 +1,5 @@
+# Interpretador Fechado MCP
+
+Servidor MCP de execução fechado por padrão: só loopback, token por usuário, sandbox sem rede nem arquivos do operador e tetos provados em teste.
+
+Fonte do caso: Catálogo de CVEs MCP atualizado em 22/12/2026; análise de mercado de 22/12/2026. Demonstração: https://manoelvictord.github.io/interpretador-fechado-mcp/ Código: https://github.com/ManoelVictorD/interpretador-fechado-mcp

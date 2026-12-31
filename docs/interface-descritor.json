@@ -1,0 +1,28 @@
+{
+  "nome": "interpretador-fechado-mcp",
+  "tipo_interface": "MCP",
+  "secoes": [
+    "terminal",
+    "formulario",
+    "servidor",
+    "veredito"
+  ],
+  "header_nav": "terminal-mono",
+  "cards": {
+    "geometria": "grade-terminal",
+    "raio": "8px",
+    "sombra": "profunda",
+    "colunas": 3
+  },
+  "tipografia": {
+    "display": "Courier",
+    "corpo": "Courier",
+    "escala": "1.1"
+  },
+  "espacamento": {
+    "ritmo": "14px",
+    "container": "1180px"
+  },
+  "grafico": "nenhum",
+  "rolagem": "pagina-media"
+}
