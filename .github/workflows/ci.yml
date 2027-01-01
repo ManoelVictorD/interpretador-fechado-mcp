@@ -25,6 +25,8 @@ jobs:
         run: npm test
       - name: Gate estatico e frescor
         run: npm run check
+      - name: Injecao de falha de rede (latencia, corte, timeout)
+        run: python3 scripts/falha-rede-check.py
       - name: Cobertura com threshold
         run: npm run coverage
       - name: Orcamento de performance

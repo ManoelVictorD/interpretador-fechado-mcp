@@ -63,3 +63,17 @@ a{color:var(--primary)}
 .layout-estrada .topo{border-bottom:14px dashed var(--accent)}
 @media (max-width:640px){.bloco{padding:var(--s2)}.barra-linha{grid-template-columns:1fr}.nota{font-size:2.4rem}table{font-size:0.82rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+@media (forced-colors: active){
+  body,.bloco,.grade-cartoes article,.kpi,.manifesto li,.achados li{background:Canvas;color:CanvasText;border-color:CanvasText}
+  a{color:LinkText}
+  button{border:2px solid ButtonText;color:ButtonText;background:ButtonFace}
+  button.primario,.mapa-grade button[aria-pressed="true"]{background:Highlight;color:HighlightText;border-color:Highlight}
+  select,input{background:Field;color:FieldText;border-color:CanvasText}
+  .achados .alta{border-left:8px solid Highlight}
+  .achados .media,.achados .baixa{border-left:8px solid CanvasText}
+  .barra{border:1px solid CanvasText;background:Canvas}
+  .barra span{background:Highlight}
+  .nota,.kpi strong{color:CanvasText}
+  :focus-visible{outline:3px solid Highlight;outline-offset:2px}
+}

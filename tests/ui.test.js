@@ -19,3 +19,11 @@ test("identidade propria e alvos de toque", () => {
   assert.match(css, /--alvo:44px/);
   assert.ok(!css.includes("#0A1628") && !css.includes("#00D4B8"));
 });
+
+test("estados carregando, vazio e erro com recuperacao", () => {
+  assert.match(main, /carregando análise local/);
+  assert.match(main, /aria-busy/);
+  assert.match(html, /id="vazio"/);
+  assert.match(main, /erro ao analisar/);
+  assert.match(main, /Corrija os campos e tente de novo/);
+});

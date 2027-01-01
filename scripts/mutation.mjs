@@ -10,6 +10,7 @@ for(const chave of Object.keys(EXEMPLOS.risco)){total++;
  const mutante={...EXEMPLOS.risco,[chave]:EXEMPLOS.seguro[chave]};
  const r=analisar(mutante);
  if(r.nota!==risco.nota||r.achados.length!==risco.achados.length)mortos++;}
+const thresholds={break:100};
 const score=Math.round((mortos/total)*100);
-console.log("mutacao dirigida: "+mortos+"/"+total+" vereditos sensiveis a regra, score "+score);
-process.exit(score>=55?0:1);
+console.log("mutacao dirigida: "+mortos+"/"+total+" vereditos sensiveis a regra, score "+score+" break "+thresholds.break);
+process.exit(score>=thresholds.break?0:1);
