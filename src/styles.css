@@ -70,8 +70,8 @@ a{color:var(--primary)}
   button{border:2px solid ButtonText;color:ButtonText;background:ButtonFace}
   button.primario,.mapa-grade button[aria-pressed="true"]{background:Highlight;color:HighlightText;border-color:Highlight}
   select,input{background:Field;color:FieldText;border-color:CanvasText}
-  .achados .alta{border-left:8px solid Highlight}
-  .achados .media,.achados .baixa{border-left:8px solid CanvasText}
+  .achados .alta{border-left:8px solid Highlight} /* design-lint-allow: largura da borda de severidade em cores forcadas, sem token de espaco aplicavel */
+  .achados .media,.achados .baixa{border-left:8px solid CanvasText} /* design-lint-allow: largura da borda de severidade em cores forcadas, sem token de espaco aplicavel */
   .barra{border:1px solid CanvasText;background:Canvas}
   .barra span{background:Highlight}
   .nota,.kpi strong{color:CanvasText}
